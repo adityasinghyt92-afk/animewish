@@ -1,1851 +1,316 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AnimeWish — The Ultimate Copyright-Safe Anime Discovery Hub</title>
+  <title>AnimeWish v0.3 — Watch & Discover Anime</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            bgMain: '#1a1a24',
+            bgCard: '#201f31',
+            bgElevated: '#2a293f',
+            accentGold: '#ffdd95',
+            accentGreen: '#b0e3af',
+            accentPink: '#e3b5cd'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    /* =====================================================================
-       ANIMEWISH DESIGN SYSTEM (Vanilla CSS - Zero External Dependencies)
-       ===================================================================== */
-    :root {
-      --bg: #0f0f1a;
-      --surface: #141425;
-      --card: #1a1a2e;
-      --card-hover: #22223b;
-      --pink: #ffbade;
-      --purple: #8b5cf6;
-      --purple-dark: #6d28d9;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 186, 222, 0.35);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --radius-pill: 999px;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-      min-height: 100vh;
+      background-color: #1a1a24;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
     }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .vertical-rank {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
     }
-    ::-webkit-scrollbar-track {
-      background: var(--bg);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2b2b45;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--purple);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* =====================================================================
-       TOP NAVBAR
-       ===================================================================== */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 15, 26, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #0f0f1a;
-      font-size: 1rem;
-      box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
-    }
-
-    .brand-text span {
-      background: linear-gradient(90deg, #fff 0%, var(--pink) 55%, var(--purple) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 240px;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1;
-      max-width: 340px;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 9px 36px 9px 16px;
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
-      transition: var(--transition);
-    }
-
-    .search-input::placeholder {
-      color: var(--muted);
-    }
-
-    .search-input:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.22);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 1rem;
-      display: none;
-      padding: 2px 6px;
-    }
-    .search-clear.visible {
-      display: block;
-    }
-
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      transition: var(--transition);
-      white-space: nowrap;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--pink);
-      color: var(--pink);
-      transform: translateY(-1px);
-    }
-
-    .nav-btn-primary {
-      background: linear-gradient(135deg, var(--purple), #7c3aed);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    .nav-btn-primary:hover {
-      opacity: 0.92;
-      color: #fff;
-    }
-
-    .badge-count {
-      background: var(--pink);
-      color: #0f0f1a;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      min-width: 20px;
-      text-align: center;
-    }
-
-    /* Status Pill inside Toolbar */
-    .poster-status {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--purple);
-    }
-    .status-dot.done {
-      background: #34d399;
-    }
-    .status-dot.loading {
-      background: var(--pink);
-      animation: pulse 1.1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    /* =====================================================================
-       HERO SPOTLIGHT
-       ===================================================================== */
-    .hero {
-      position: relative;
-      margin: 22px 0 28px;
-      border-radius: var(--radius-lg);
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      min-height: 360px;
-      display: flex;
-      align-items: flex-end;
-      box-shadow: var(--shadow);
     }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      transition: background 0.5s ease;
-    }
-
-    .hero-bg-img {
-      position: absolute;
-      right: 0;
-      top: 0;
-      width: 55%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-      filter: saturate(1.1) contrast(1.05);
-    }
-    .hero-bg-img.loaded {
-      opacity: 0.55;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(90deg, rgba(15, 15, 26, 0.98) 0%, rgba(15, 15, 26, 0.9) 42%, rgba(15, 15, 26, 0.45) 75%, rgba(15, 15, 26, 0.25) 100%),
-        linear-gradient(0deg, rgba(15, 15, 26, 0.95) 0%, rgba(15, 15, 26, 0) 60%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 40px 36px;
-      max-width: 680px;
-      width: 100%;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--pink);
-      background: rgba(255, 186, 222, 0.12);
-      border: 1px solid rgba(255, 186, 222, 0.25);
-      padding: 4px 12px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 14px;
-    }
-
-    .hero-title {
-      font-size: clamp(1.9rem, 4vw, 2.9rem);
-      font-weight: 800;
-      line-height: 1.12;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .meta-pill {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--border);
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.78rem;
-    }
-
-    .meta-rating {
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.3);
-      color: #fde047;
-    }
-
-    .hero-synopsis {
-      color: #cbd5e1;
-      font-size: 0.98rem;
-      margin-bottom: 22px;
+    .line-clamp-3 {
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 22px;
-      border-radius: var(--radius-pill);
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: var(--transition);
-    }
-
-    .btn-pink {
-      background: var(--pink);
-      color: #0f0f1a;
-      box-shadow: 0 6px 20px rgba(255, 186, 222, 0.25);
-    }
-    .btn-pink:hover {
-      background: #ffcce5;
-      transform: translateY(-2px);
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--text);
-    }
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: var(--pink);
-      transform: translateY(-2px);
-    }
-
-    .hero-dots {
-      position: absolute;
-      right: 24px;
-      bottom: 22px;
-      z-index: 3;
-      display: flex;
-      gap: 8px;
-    }
-
-    .hero-dot {
-      width: 22px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.25);
-      transition: var(--transition);
-    }
-    .hero-dot.active {
-      width: 38px;
-      background: var(--pink);
-    }
-
-    /* =====================================================================
-       SECTION HEADERS & GENRE FILTER PILLS
-       ===================================================================== */
-    .section {
-      margin-bottom: 34px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .section-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-    }
-
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 20px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, var(--pink), var(--purple));
-    }
-
-    .genre-pills {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: thin;
-    }
-
-    .genre-pill {
-      flex-shrink: 0;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      transition: var(--transition);
-    }
-
-    .genre-pill:hover {
-      color: var(--text);
-      border-color: var(--purple);
-    }
-
-    .genre-pill.active {
-      background: linear-gradient(135deg, var(--purple), var(--pink));
-      color: #0f0f1a;
-      border-color: transparent;
-      font-weight: 800;
-    }
-
-    /* =====================================================================
-       TRENDING HORIZONTAL SCROLL ROW
-       ===================================================================== */
-    .trending-row {
-      display: flex;
-      gap: 16px;
-      overflow-x: auto;
-      padding-bottom: 12px;
-      scroll-snap-type: x mandatory;
-    }
-
-    .trending-item {
-      flex: 0 0 185px;
-      scroll-snap-align: start;
-      position: relative;
-      cursor: pointer;
-    }
-
-    .trending-rank {
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      z-index: 4;
-      background: rgba(15, 15, 26, 0.88);
-      border: 1px solid rgba(255, 186, 222, 0.45);
-      color: var(--pink);
-      font-size: 0.78rem;
-      font-weight: 900;
-      padding: 2px 8px;
-      border-radius: 6px;
-      backdrop-filter: blur(4px);
-    }
-
-    /* =====================================================================
-       SPONSORED / AD MONETIZATION SLOT
-       ===================================================================== */
-    .ad-slot {
-      margin: 28px 0;
-      background: linear-gradient(135deg, #16162a 0%, #1d1533 100%);
-      border: 1px dashed rgba(139, 92, 246, 0.5);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .ad-badge {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--pink);
-      background: rgba(255, 186, 222, 0.12);
-      padding: 3px 9px;
-      border-radius: 4px;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-
-    .ad-copy h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .ad-copy p {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    /* =====================================================================
-       MAIN 22-ANIME RESPONSIVE GRID & POSTER CARDS (2:3 Ratio)
-       ===================================================================== */
-    .anime-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
-      gap: 18px;
-    }
-
-    .anime-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .anime-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--purple);
-      box-shadow: 0 14px 28px rgba(139, 92, 246, 0.22);
-    }
-
-    .poster-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      overflow: hidden;
-      background: var(--surface);
-    }
-
-    /* Fallback styled CSS poster backdrop — ALWAYS visible underneath */
-    .poster-backdrop {
-      position: absolute;
-      inset: 0;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      color: #fff;
-      z-index: 1;
-    }
-
-    .poster-backdrop::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15, 15, 26, 0.15) 0%, rgba(15, 15, 26, 0.35) 50%, rgba(15, 15, 26, 0.92) 100%);
-      pointer-events: none;
-    }
-
-    .backdrop-top {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-    }
-
-    .backdrop-num {
-      background: rgba(0, 0, 0, 0.45);
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .backdrop-year {
-      opacity: 0.9;
-    }
-
-    .backdrop-title {
-      position: relative;
-      z-index: 2;
-      font-size: 1.05rem;
-      font-weight: 900;
-      line-height: 1.18;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-    }
-
-    .backdrop-genre {
-      position: relative;
-      z-index: 2;
-      font-size: 0.72rem;
-      color: rgba(255, 255, 255, 0.85);
-      margin-top: 4px;
-      font-weight: 600;
-    }
-
-    /* Real poster fetched from Jikan API — fades in cleanly on top */
-    .poster-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 2;
-      opacity: 0;
-      transition: opacity 0.45s ease, transform 0.35s ease;
-    }
-
-    .poster-img.loaded {
-      opacity: 1;
-    }
-
-    .anime-card:hover .poster-img.loaded {
-      transform: scale(1.04);
-    }
-
-    /* Top badges overlaid on poster */
-    .poster-overlay-rating {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      z-index: 3;
-      background: rgba(15, 15, 26, 0.88);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      color: #fde047;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      backdrop-filter: blur(4px);
-    }
-
-    .poster-wl-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      z-index: 3;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(15, 15, 26, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      transition: var(--transition);
-    }
-
-    .poster-wl-btn:hover,
-    .poster-wl-btn.saved {
-      background: var(--pink);
-      color: #0f0f1a;
-      border-color: var(--pink);
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-    }
-
-    .card-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      line-height: 1.3;
-    }
-
-    .card-meta {
-      margin-top: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .card-tag {
-      color: var(--pink);
-      font-weight: 600;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 50px 20px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      color: var(--muted);
-    }
-
-    /* =====================================================================
-       DETAIL MODAL
-       ===================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(5, 5, 12, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      max-width: 780px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      animation: modalIn 0.22s ease;
-    }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 10;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(15, 15, 26, 0.85);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-close:hover {
-      background: var(--pink);
-      color: #0f0f1a;
-    }
-
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 230px 1fr;
-      gap: 24px;
-      padding: 24px;
-    }
-
-    .modal-poster-wrap {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      aspect-ratio: 2 / 3;
-      position: relative;
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    .modal-info {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-right: 18px;
-    }
-
-    .modal-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .modal-sub-note {
-      background: rgba(139, 92, 246, 0.14);
-      border-left: 3px solid var(--purple);
-      padding: 9px 12px;
-      border-radius: 0 8px 8px 0;
-      font-size: 0.85rem;
-      color: #e2e8f0;
-    }
-
-    .modal-synopsis {
-      font-size: 0.94rem;
-      color: #cbd5e1;
-      line-height: 1.6;
-    }
-
-    .legal-links-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--pink);
-      margin-top: 4px;
-    }
-
-    .legal-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .legal-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--card);
-      transition: var(--transition);
-    }
-
-    .legal-btn:hover {
-      border-color: var(--pink);
-      transform: translateY(-1px);
-    }
-
-    .legal-btn.crunchyroll { border-color: rgba(244, 117, 33, 0.45); color: #fdba74; }
-    .legal-btn.netflix { border-color: rgba(229, 9, 20, 0.45); color: #fca5a5; }
-    .legal-btn.muse { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
-    .legal-btn.anione { border-color: rgba(167, 139, 250, 0.45); color: #c4b5fd; }
-    .legal-btn.trailer { border-color: rgba(255, 186, 222, 0.45); color: var(--pink); }
-
-    /* =====================================================================
-       WATCHLIST SLIDE-OVER DRAWER
-       ===================================================================== */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: rgba(5, 5, 12, 0.72);
-      backdrop-filter: blur(4px);
-      display: none;
-    }
-    .drawer-backdrop.open {
-      display: block;
-    }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 100%;
-      width: 100%;
-      max-width: 390px;
-      z-index: 260;
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-header h2 {
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .drawer-body {
-      padding: 16px 20px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .wl-item {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px;
-    }
-
-    .wl-thumb {
-      width: 48px;
-      height: 70px;
-      border-radius: 6px;
-      overflow: hidden;
-      flex-shrink: 0;
-      position: relative;
-    }
-
-    .wl-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .wl-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .wl-info h4 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .wl-info span {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .wl-remove {
-      color: var(--muted);
-      font-size: 1rem;
-      padding: 6px 8px;
-      border-radius: 6px;
-    }
-    .wl-remove:hover {
-      color: #f87171;
-      background: rgba(248, 113, 113, 0.12);
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(90px);
-      background: var(--card);
-      border: 1px solid var(--pink);
-      color: var(--text);
-      padding: 10px 20px;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 600;
-      z-index: 400;
-      opacity: 0;
-      transition: all 0.25s ease;
-      box-shadow: var(--shadow);
-      pointer-events: none;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* =====================================================================
-       FOOTER
-       ===================================================================== */
-    footer {
-      margin-top: 50px;
-      padding: 34px 0 42px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .footer-brand {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--pink);
-      margin-bottom: 10px;
-    }
-
-    .footer-disclaimer {
-      max-width: 720px;
-      margin: 0 auto 12px;
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .footer-copy {
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-
-    /* Responsive Adjustments */
-    @media (max-width: 700px) {
-      .modal-grid {
-        grid-template-columns: 1fr;
-      }
-      .modal-poster-wrap {
-        max-width: 210px;
-        margin: 0 auto;
-      }
-      .hero-content {
-        padding: 28px 20px;
-      }
-      .hero-bg-img {
-        width: 100%;
-      }
-      .anime-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 12px;
-      }
-    }
   </style>
 </head>
-<body>
+<body class="font-sans antialiased min-h-screen overflow-x-hidden selection:bg-accentGold/30 selection:text-accentGold">
 
-  <!-- ===================== TOP NAVBAR ===================== -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="AnimeWish Home">
-        <div class="brand-icon">&#10022;</div>
-        <div class="brand-text"><span>AnimeWish</span></div>
-      </a>
+  <!-- App Container (Mobile-first centered shell on larger screens, full width on mobile) -->
+  <div class="max-w-lg mx-auto min-h-screen bg-bgMain shadow-2xl shadow-black/60 relative flex flex-col">
 
-      <div class="nav-controls">
-        <div class="search-wrap">
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="Search 22 anime, genres, year..."
-            autocomplete="off"
-          />
-          <button id="clearSearchBtn" class="search-clear" title="Clear search">&times;</button>
+    <!-- 1. STICKY TOP NAVBAR -->
+    <header class="sticky top-0 z-40 bg-bgCard/95 backdrop-blur-md border-b border-white/5 px-3 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <!-- Hamburger Menu -->
+          <button id="menu-open-btn" aria-label="Open menu" class="p-1.5 rounded-lg text-slate-200 hover:bg-bgElevated active:scale-95 transition">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <!-- Glowing AW AnimeWish Logo -->
+          <a href="#top" class="flex items-center gap-2 group">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accentGold via-amber-400 to-rose-400 p-[1.5px] shadow-md shadow-accentGold/25">
+              <div class="w-full h-full rounded-[6.5px] bg-bgMain flex items-center justify-center">
+                <span class="text-xs font-black tracking-tighter text-accentGold">AW</span>
+              </div>
+            </div>
+            <span class="text-lg font-extrabold tracking-tight text-white">Anime<span class="text-accentGold">Wish</span></span>
+          </a>
         </div>
 
-        <button id="reloadPostersBtn" class="nav-btn" title="Force reload real posters from Jikan API">
-          &#8635; Reload Real Posters
-        </button>
-
-        <button id="openWatchlistBtn" class="nav-btn nav-btn-primary">
-          Watchlist <span id="watchlistBadge" class="badge-count">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" class="container">
-
-    <!-- ===================== HERO SPOTLIGHT ===================== -->
-    <section class="hero" id="heroSection">
-      <div class="hero-bg" id="heroBg">
-        <img id="heroImg" class="hero-bg-img" alt="Spotlight Anime Poster" />
-      </div>
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <div class="hero-kicker" id="heroKicker">&#9733; Spotlight Pick</div>
-        <h1 class="hero-title" id="heroTitle">Attack on Titan</h1>
-        <div class="hero-meta" id="heroMeta"></div>
-        <p class="hero-synopsis" id="heroSynopsis"></p>
-        <div class="hero-actions">
-          <button class="btn btn-pink" id="heroWatchBtn">&#9654; Watch Legal Links</button>
-          <button class="btn btn-glass" id="heroWlBtn">+ Watchlist</button>
+        <div class="flex items-center gap-2">
+          <!-- Search Icon Toggle -->
+          <button id="search-toggle-btn" aria-label="Search anime" class="p-2 rounded-lg text-slate-200 hover:bg-bgElevated active:scale-95 transition">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </button>
+          <!-- Yellow Login Button -->
+          <button id="login-open-btn" class="px-3.5 py-1.5 rounded-md bg-accentGold hover:bg-amber-200 text-bgMain text-xs font-extrabold tracking-wide shadow-sm active:scale-95 transition">
+            Login
+          </button>
         </div>
       </div>
-      <div class="hero-dots" id="heroDots"></div>
-    </section>
 
-    <!-- ===================== TRENDING HORIZONTAL ROW ===================== -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Trending Picks</h2>
-        <div class="poster-status">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">Loading real posters from Jikan API...</span>
+      <!-- Live API Status Indicator -->
+      <div class="mt-1.5 flex items-center justify-between text-[10px] text-slate-400">
+        <div class="inline-flex items-center gap-1.5">
+          <span id="api-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="api-status-text">Connecting to AniList GraphQL...</span>
         </div>
+        <button id="api-refresh-btn" class="text-[10px] font-semibold text-accentGold hover:underline">Refresh</button>
       </div>
-      <div class="trending-row" id="trendingRow"></div>
-    </section>
 
-    <!-- ===================== SPONSORED / AD SLOT ===================== -->
-    <aside class="ad-slot" aria-label="Sponsored Advertisement Slot">
-      <div class="ad-copy">
-        <span class="ad-badge">Sponsored / Ad Slot</span>
-        <h3>Pocket Money Monetization Zone</h3>
-        <p>Replace this block with Google AdSense, anime merch affiliate banners (Amazon Associates), or official sponsor deals once live.</p>
+      <!-- Expandable Live Search Bar -->
+      <div id="search-bar-wrap" class="hidden mt-2.5 pt-2.5 border-t border-white/10">
+        <div class="relative">
+          <input id="live-search-input" type="search" placeholder="Search anime (live AniList GraphQL)..." class="w-full bg-bgMain border border-white/10 rounded-lg pl-9 pr-9 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-accentGold" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
+          <button id="search-clear-btn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold">✕</button>
+        </div>
+        <div id="live-search-results" class="hidden mt-2 max-h-64 overflow-y-auto rounded-lg bg-bgElevated border border-white/10 divide-y divide-white/5"></div>
       </div>
-      <a href="#masterlist" class="btn btn-glass">Explore Masterlist &rarr;</a>
-    </aside>
+    </header>
 
-    <!-- ===================== GENRE FILTER PILLS ===================== -->
-    <section class="section" id="masterlist">
-      <div class="section-header">
-        <h2 class="section-title">The Anime Masterlist <span id="gridCount" style="color: var(--muted); font-weight: 600; font-size: 0.95rem;">(22)</span></h2>
-      </div>
-      <div class="genre-pills" id="genrePills"></div>
-    </section>
+    <main id="top" class="flex-1 pb-12">
 
-    <!-- ===================== MAIN 22-ANIME GRID ===================== -->
-    <section class="section">
-      <div class="anime-grid" id="animeGrid"></div>
-    </section>
+      <!-- 2. HERO SPOTLIGHT CAROUSEL -->
+      <section class="relative h-[320px] sm:h-[360px] w-full overflow-hidden bg-bgCard">
+        <div id="hero-bg" class="absolute inset-0 bg-cover bg-center transition-all duration-500"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-bgMain via-bgMain/55 to-bgCard/30"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-bgMain/95 via-bgMain/60 to-transparent"></div>
 
-  </main>
+        <!-- Pagination Dots on the Right -->
+        <div id="hero-dots" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2"></div>
 
-  <!-- ===================== DETAIL MODAL ===================== -->
-  <div class="modal-backdrop" id="detailModal">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
-      <div class="modal-grid">
-        <div class="modal-poster-wrap" id="modalPosterWrap"></div>
-        <div class="modal-info">
-          <h2 class="modal-title" id="modalTitle"></h2>
-          <div class="hero-meta" id="modalMeta"></div>
-          <div class="modal-sub-note" id="modalSubNote"></div>
-          <p class="modal-synopsis" id="modalSynopsis"></p>
-
-          <div>
-            <button class="btn btn-pink" id="modalWlBtn">+ Add to Watchlist</button>
+        <div class="relative z-10 h-full flex flex-col justify-end p-4 pr-10">
+          <div id="hero-rank-label" class="text-xs font-bold text-accentGold mb-1">#2 Spotlight</div>
+          <h1 id="hero-title" class="text-2xl font-black text-white leading-tight mb-2">Hell's Paradise Season 2</h1>
+          <div id="hero-meta" class="flex items-center gap-2 text-[11px] text-slate-200 mb-3"></div>
+          <div class="flex items-center gap-2.5">
+            <button id="hero-watch-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-accentGold hover:bg-amber-200 text-bgMain text-xs font-extrabold shadow-lg shadow-accentGold/20 active:scale-95 transition">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Watch Now
+            </button>
+            <button id="hero-detail-btn" class="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-bgElevated/90 hover:bg-white/15 border border-white/15 text-white text-xs font-bold active:scale-95 transition">
+              Detail
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
           </div>
-
-          <div class="legal-links-title">Official Legal Watch Links</div>
-          <div class="legal-links" id="modalLegalLinks"></div>
         </div>
+      </section>
+
+      <!-- 3. TRENDING HORIZONTAL SCROLL ROW -->
+      <section id="trending-section" class="px-3.5 pt-5 pb-4">
+        <h2 class="text-base font-extrabold text-accentGold mb-3 tracking-tight">Trending</h2>
+        <div id="trending-row" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <!-- 4. SHARE BAR -->
+      <section class="mx-3.5 my-2 px-3.5 py-3 rounded-xl bg-bgCard border border-white/5 flex items-center justify-between gap-2">
+        <div class="leading-tight">
+          <div class="text-xs font-extrabold text-accentGold">Share AnimeWish</div>
+          <div class="text-[11px] text-slate-300">to your friends</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="text-center pr-1 leading-none">
+            <div class="text-xs font-black text-slate-200">133k</div>
+            <div class="text-[9px] text-slate-400">Shares</div>
+          </div>
+          <button id="copy-share-btn" aria-label="Copy link" class="w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-400 text-white flex items-center justify-center shadow active:scale-90 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </button>
+          <button id="native-share-btn" aria-label="Share" class="w-8 h-8 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white flex items-center justify-center shadow active:scale-90 transition">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. COMMUNITY COMMENTS SECTION -->
+      <section class="px-3.5 py-4">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <button id="tab-newest-comments" class="px-3 py-1 rounded-full text-[11px] font-bold bg-accentGold text-bgMain transition">Newest Comments</button>
+            <button id="tab-top-comments" class="px-3 py-1 rounded-full text-[11px] font-semibold text-slate-300 hover:text-white transition">Top Comments</button>
+          </div>
+          <!-- Spoiler / Toggle Switch -->
+          <button id="comments-toggle-btn" role="switch" aria-checked="true" aria-label="Show comments" class="w-10 h-5 rounded-full bg-bgElevated p-0.5 flex items-center justify-end transition-all border border-white/10">
+            <span class="w-4 h-4 rounded-full bg-accentGold shadow transition-transform"></span>
+          </button>
+        </div>
+        <div id="comments-carousel" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
+      </section>
+
+      <!-- 6. TOP AIRING LIST -->
+      <section id="top-airing-section" class="px-3.5 py-4 border-t border-white/5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-extrabold text-accentGold">Top Airing</h2>
+          <button data-toast="Showing all Top Airing titles" class="toast-trigger text-[11px] font-semibold text-slate-300 hover:text-accentGold">View more ›</button>
+        </div>
+        <div id="top-airing-list" class="divide-y divide-white/5"></div>
+      </section>
+
+      <!-- 7. MOST POPULAR LIST -->
+      <section id="most-popular-section" class="px-3.5 py-4 border-t border-white/5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-extrabold text-accentGold">Most Popular</h2>
+          <button data-toast="Showing all Most Popular titles" class="toast-trigger text-[11px] font-semibold text-slate-300 hover:text-accentGold">View more ›</button>
+        </div>
+        <div id="most-popular-list" class="divide-y divide-white/5"></div>
+      </section>
+
+      <!-- 8. MOST FAVORITE LIST -->
+      <section id="most-favorite-section" class="px-3.5 py-4 border-t border-white/5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-extrabold text-accentGold">Most Favorite</h2>
+          <button data-toast="Showing all Most Favorite titles" class="toast-trigger text-[11px] font-semibold text-slate-300 hover:text-accentGold">View more ›</button>
+        </div>
+        <div id="most-favorite-list" class="divide-y divide-white/5"></div>
+      </section>
+
+      <!-- 9. LATEST COMPLETED LIST -->
+      <section id="latest-completed-section" class="px-3.5 py-4 border-t border-white/5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-extrabold text-accentGold">Latest Completed</h2>
+          <button data-toast="Showing all Latest Completed titles" class="toast-trigger text-[11px] font-semibold text-slate-300 hover:text-accentGold">View more ›</button>
+        </div>
+        <div id="latest-completed-list" class="divide-y divide-white/5"></div>
+      </section>
+
+      <!-- 10. EXPANDED LATEST EPISODE GRID (10 Cards, 2-Column) -->
+      <section id="latest-episode-section" class="px-3.5 py-5 border-t border-white/5">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-extrabold text-accentGold">Latest Episode</h2>
+            <span id="active-genre-indicator" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-accentGold/20 text-accentGold"></span>
+          </div>
+          <button id="clear-genre-btn" class="text-[11px] font-semibold text-slate-300 hover:text-accentGold">View more ›</button>
+        </div>
+        <div id="latest-episode-grid" class="grid grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- 11. GENRES SECTION -->
+      <section id="genres-section" class="px-3.5 py-5 border-t border-white/5">
+        <h2 class="text-base font-extrabold text-accentGold mb-3">Genres</h2>
+        <div id="genres-grid" class="flex flex-wrap gap-2"></div>
+        <button id="genres-show-more-btn" class="w-full mt-3 py-2.5 rounded-lg bg-bgCard hover:bg-bgElevated border border-white/5 text-xs font-bold text-slate-200 transition">
+          Show more
+        </button>
+      </section>
+
+      <!-- 12. TOP 10 LEADERBOARD -->
+      <section id="top10-section" class="px-3.5 py-5 border-t border-white/5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-extrabold text-accentGold">Top 10</h2>
+          <div class="flex items-center bg-bgCard rounded-md p-0.5 border border-white/5 text-[11px] font-bold">
+            <button data-period="today" class="top10-tab px-2.5 py-1 rounded bg-accentGold text-bgMain transition">Today</button>
+            <button data-period="week" class="top10-tab px-2.5 py-1 rounded text-slate-300 hover:text-white transition">Week</button>
+            <button data-period="month" class="top10-tab px-2.5 py-1 rounded text-slate-300 hover:text-white transition">Month</button>
+          </div>
+        </div>
+        <div id="top10-list" class="rounded-xl bg-bgCard border border-white/5 divide-y divide-white/5 overflow-hidden"></div>
+      </section>
+
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="px-4 py-5 bg-bgCard border-t border-white/5 text-center text-[11px] text-slate-400">
+      <div class="font-extrabold text-white mb-1">Anime<span class="text-accentGold">Wish</span> <span class="text-[10px] font-semibold text-slate-400">v0.3</span></div>
+      <p>AnimeWish does not host copyrighted video files. All watch links redirect to official licensed platforms.</p>
+    </footer>
+
+  </div>
+
+  <!-- FLOATING SCROLL TO TOP BUTTON -->
+  <button id="scroll-top-btn" aria-label="Scroll to top" class="fixed bottom-5 right-5 z-30 w-11 h-11 rounded-full bg-slate-200 hover:bg-accentGold text-bgMain shadow-xl shadow-black/50 flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <!-- SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"></div>
+  <aside id="nav-drawer" class="fixed top-0 left-0 z-50 h-full w-64 bg-bgCard border-r border-white/10 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-white/10 flex items-center justify-between">
+      <span class="text-base font-extrabold text-white">Anime<span class="text-accentGold">Wish</span></span>
+      <button id="menu-close-btn" class="p-1.5 rounded-lg bg-bgElevated text-slate-300 hover:text-white">✕</button>
+    </div>
+    <nav class="p-3 space-y-1 text-sm font-semibold text-slate-200">
+      <a href="#top" class="drawer-link block px-3 py-2.5 rounded-lg hover:bg-bgElevated hover:text-accentGold">Home</a>
+      <a href="#trending-section" class="drawer-link block px-3 py-2.5 rounded-lg hover:bg-bgElevated hover:text-accentGold">Trending</a>
+      <a href="#top-airing-section" class="drawer-link block px-3 py-2.5 rounded-lg hover:bg-bgElevated hover:text-accentGold">Top Airing</a>
+      <a href="#most-popular-section" class="drawer-link block px-3 py-2.5 rounded-lg hover:bg-bgElevated hover:text-accentGold">Most Popular</a>
+      <a href="#latest-episode-section" class="drawer-link block px-3 py-2.5 rounded-lg hover:bg-bgElevated hover:text-accentGold">Latest Episode</a>
+      <a href="#genres-section" class="drawer-link block px-3 py-2.5 rounded-lg hover:bg-bgElevated hover:text-accentGold">Genres</a>
+      <a href="#top10-section" class="drawer-link block px-3 py-2.5 rounded-lg hover:bg-bgElevated hover:text-accentGold">Top 10 Leaderboard</a>
+    </nav>
+  </aside>
+
+  <!-- DEMO LOGIN MODAL -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl bg-bgCard border border-white/10 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Welcome back</h3>
+        <button id="login-close-btn" class="text-slate-400 hover:text-white">✕</button>
       </div>
+      <form id="demo-login-form" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Email Address</label>
+          <input type="email" required placeholder="you@animewish.example" class="w-full rounded-lg bg-bgMain border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-accentGold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-300 mb-1">Password</label>
+          <input type="password" required placeholder="••••••••" class="w-full rounded-lg bg-bgMain border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-accentGold" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-accentGold hover:bg-amber-200 text-bgMain text-xs font-extrabold transition">Login (Demo)</button>
+        <p class="text-[10px] text-center text-slate-400">Preview mode — no credentials are stored.</p>
+      </form>
     </div>
   </div>
 
-  <!-- ===================== WATCHLIST DRAWER ===================== -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="watchlistDrawer" aria-label="Watchlist Drawer">
-    <div class="drawer-header">
-      <h2>My Watchlist (<span id="drawerCount">0</span>)</h2>
-      <button class="modal-close" style="position: static;" id="closeDrawerBtn" aria-label="Close Watchlist">&times;</button>
-    </div>
-    <div class="drawer-body" id="drawerBody"></div>
-  </aside>
-
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer>
-    <div class="container">
-      <div class="footer-brand">&#10022; AnimeWish</div>
-      <p class="footer-disclaimer">
-        <strong>Legal Disclaimer:</strong> AnimeWish is a copyright-safe anime discovery, review, and watchlist directory.
-        We <strong>do NOT host, upload, or stream any copyrighted video files</strong>. All "Watch Legal Links" redirect
-        to official licensed platforms such as Crunchyroll, Netflix, Muse Asia, Ani-One Asia, and official YouTube trailers.
-      </p>
-      <p class="footer-copy">&copy; 2027 AnimeWish &bull; Built for anime fans, 100% copyright-safe.</p>
-    </div>
-  </footer>
-
-  <!-- =====================================================================
-       APPLICATION JAVASCRIPT (Instant Render + Staggered Jikan Poster Loader)
-       ===================================================================== -->
-  <script>
-    const POSTER_CACHE_KEY = "animewish_poster_cache_v1";
-    const WATCHLIST_KEY = "animewish_watchlist_v1";
-
-    // All 22 Masterlist Anime with exact MyAnimeList IDs (mal_id)
-    const ANIME_LIST = [
-      {
-        id: 1, mal_id: 5114, title: "Fullmetal Alchemist: Brotherhood", year: "2009",
-        genre: "Shonen / Adventure", rating: "5.0",
-        grad: "linear-gradient(145deg, #b91c1c, #450a0a)",
-        subDub: "Dub Recommended (Top-tier English Dub!)",
-        synopsis: "The absolute peak of shonen; flawless pacing, philosophy, and sacrifice as two brothers seek the Philosopher's Stone to restore their bodies."
-      },
-      {
-        id: 2, mal_id: 11061, title: "Hunter x Hunter (2011)", year: "2011",
-        genre: "Shonen / Adventure", rating: "5.0",
-        grad: "linear-gradient(145deg, #047857, #064e3b)",
-        subDub: "Sub Recommended",
-        synopsis: "Brilliant power system (Nen), unpredictable arcs, and the unmatched Chimera Ant saga following Gon's journey to become a Hunter."
-      },
-      {
-        id: 3, mal_id: 16498, title: "Attack on Titan", year: "2013–2023",
-        genre: "Shonen / Adventure", rating: "5.0",
-        grad: "linear-gradient(145deg, #7c2d12, #1c1917)",
-        subDub: "Sub Recommended",
-        synopsis: "Dark, grand mystery with incredible plot twists and world-building as humanity fights for survival behind towering walls."
-      },
-      {
-        id: 4, mal_id: 21, title: "One Piece", year: "1999–Pres.",
-        genre: "Shonen / Adventure", rating: "5.0",
-        grad: "linear-gradient(145deg, #0284c7, #1e3a8a)",
-        subDub: "Sub Recommended",
-        synopsis: "Unrivaled world-building, massive lore, deep emotion, and adventure following Monkey D. Luffy's quest for the One Piece."
-      },
-      {
-        id: 5, mal_id: 19, title: "Monster", year: "2004",
-        genre: "Seinen / Dark", rating: "5.0",
-        grad: "linear-gradient(145deg, #334155, #0f172a)",
-        subDub: "Sub Recommended",
-        synopsis: "A masterclass psychological crime thriller where a neurosurgeon confronts the charismatic monster whose life he once saved."
-      },
-      {
-        id: 6, mal_id: 37521, title: "Vinland Saga", year: "2019–2023",
-        genre: "Seinen / Dark", rating: "5.0",
-        grad: "linear-gradient(145deg, #92400e, #1f2937)",
-        subDub: "Sub Recommended",
-        synopsis: "A gritty, profound masterpiece on vengeance, pacifism, and redemption. \"I have no enemies.\""
-      },
-      {
-        id: 7, mal_id: 33, title: "Berserk (1997)", year: "1997",
-        genre: "Seinen / Dark", rating: "4.9",
-        grad: "linear-gradient(145deg, #7f1d1d, #09090b)",
-        subDub: "Sub Recommended",
-        synopsis: "Raw, legendary dark fantasy driven by tragic rivalry and an unmatched gritty medieval atmosphere."
-      },
-      {
-        id: 8, mal_id: 9253, title: "Steins;Gate", year: "2011",
-        genre: "Sci-Fi / Mecha", rating: "5.0",
-        grad: "linear-gradient(145deg, #4338ca, #1e1b4b)",
-        subDub: "Sub Recommended",
-        synopsis: "The gold standard for time-travel sci-fi with unforgettable emotional stakes and an eccentric lab crew."
-      },
-      {
-        id: 9, mal_id: 30, title: "Neon Genesis Evangelion", year: "1995",
-        genre: "Sci-Fi / Mecha", rating: "4.9",
-        grad: "linear-gradient(145deg, #6d28d9, #1e1b4b)",
-        subDub: "Sub Recommended",
-        synopsis: "A psychological mecha milestone offering a deeply human exploration of trauma, isolation, and identity."
-      },
-      {
-        id: 10, mal_id: 1, title: "Cowboy Bebop", year: "1998",
-        genre: "Sci-Fi / Mecha", rating: "5.0",
-        grad: "linear-gradient(145deg, #be185d, #312e81)",
-        subDub: "Dub Recommended (Legendary English Dub!)",
-        synopsis: "Space-western coolness, an iconic jazz soundtrack, and timeless melancholy aboard the bounty-hunting ship Bebop."
-      },
-      {
-        id: 11, mal_id: 467, title: "Ghost in the Shell: Stand Alone Complex", year: "2002",
-        genre: "Sci-Fi / Mecha", rating: "4.7",
-        grad: "linear-gradient(145deg, #0e7490, #0f172a)",
-        subDub: "Sub Recommended",
-        synopsis: "Brainy cyberpunk philosophy and sharp tactical police intrigue in a hyper-connected future."
-      },
-      {
-        id: 12, mal_id: 1535, title: "Death Note", year: "2006",
-        genre: "Psychological Thriller", rating: "5.0",
-        grad: "linear-gradient(145deg, #3f3f46, #09090b)",
-        subDub: "Sub Recommended",
-        synopsis: "The legendary battle of wits between Light Yagami and the enigmatic detective L with an instant hook."
-      },
-      {
-        id: 13, mal_id: 1575, title: "Code Geass: Lelouch of the Rebellion", year: "2006",
-        genre: "Psychological Thriller", rating: "4.9",
-        grad: "linear-gradient(145deg, #9d174d, #1e1b4b)",
-        subDub: "Sub Recommended",
-        synopsis: "Tactical genius, dramatic political intrigue, mecha warfare, and one of the greatest endings in anime history."
-      },
-      {
-        id: 14, mal_id: 33352, title: "Violet Evergarden", year: "2018",
-        genre: "Slice of Life / Drama", rating: "4.9",
-        grad: "linear-gradient(145deg, #0369a1, #3b0764)",
-        subDub: "Sub Recommended",
-        synopsis: "Emotionally devastating storytelling paired with stunning animation about grief, healing, and discovering love."
-      },
-      {
-        id: 15, mal_id: 31646, title: "March Comes in Like a Lion", year: "2016",
-        genre: "Slice of Life / Drama", rating: "4.9",
-        grad: "linear-gradient(145deg, #d97706, #451a03)",
-        subDub: "Sub Recommended",
-        synopsis: "A gentle, deeply touching portrayal of loneliness, depression, shogi mastery, and the warmth of found family."
-      },
-      {
-        id: 16, mal_id: 52991, title: "Frieren: Beyond Journey's End", year: "2023",
-        genre: "Slice of Life / Drama", rating: "5.0",
-        grad: "linear-gradient(145deg, #0d9488, #1e1b4b)",
-        subDub: "Sub Recommended",
-        synopsis: "A poignant fantasy reflecting on time, memory, and cherished relationships after the hero's quest has ended."
-      },
-      {
-        id: 17, mal_id: 20583, title: "Haikyu!!", year: "2014–2020",
-        genre: "Sports & Hype", rating: "4.9",
-        grad: "linear-gradient(145deg, #ea580c, #431407)",
-        subDub: "Sub Recommended",
-        synopsis: "The ultimate sports anime packed with infectious teamwork, electric hype, and unforgettable character growth."
-      },
-      {
-        id: 18, mal_id: 263, title: "Hajime no Ippo", year: "2000",
-        genre: "Sports & Hype", rating: "4.7",
-        grad: "linear-gradient(145deg, #b45309, #18181b)",
-        subDub: "Sub Recommended",
-        synopsis: "A gritty, heartfelt boxing classic celebrating the ultimate underdog struggle and relentless determination."
-      },
-      {
-        id: 19, mal_id: 918, title: "Gintama", year: "2006–2018",
-        genre: "Comedy / Supernatural", rating: "5.0",
-        grad: "linear-gradient(145deg, #2563eb, #312e81)",
-        subDub: "Sub Recommended",
-        synopsis: "Unrivaled parody and fourth-wall comedy balanced with surprisingly legendary, heartfelt dramatic arcs."
-      },
-      {
-        id: 20, mal_id: 32182, title: "Mob Psycho 100", year: "2016–2022",
-        genre: "Comedy / Supernatural", rating: "4.9",
-        grad: "linear-gradient(145deg, #9333ea, #0f172a)",
-        subDub: "Sub Recommended",
-        synopsis: "Phenomenal sakuga animation and a wholesome heart charting the emotional growth of a humble psychic boy."
-      },
-      {
-        id: 21, mal_id: 31240, title: "Re:Zero - Starting Life in Another World", year: "2016–",
-        genre: "Isekai / Fantasy", rating: "4.7",
-        grad: "linear-gradient(145deg, #4f46e5, #111827)",
-        subDub: "Sub Recommended",
-        synopsis: "An intense, psychological dark isekai where every reset pushes Subaru toward profound character growth."
-      },
-      {
-        id: 22, mal_id: 199, title: "Spirited Away", year: "2001",
-        genre: "Isekai / Fantasy", rating: "5.0",
-        grad: "linear-gradient(145deg, #db2777, #312e81)",
-        subDub: "Sub Recommended",
-        synopsis: "Studio Ghibli's iconic classic—an essential fantasy film of unmatched wonder, spirit lore, and imagination."
-      }
-    ];
-
-    const GENRES = [
-      "All (22)",
-      "Shonen / Adventure",
-      "Seinen / Dark",
-      "Sci-Fi / Mecha",
-      "Psychological Thriller",
-      "Slice of Life / Drama",
-      "Sports & Hype",
-      "Comedy / Supernatural",
-      "Isekai / Fantasy"
-    ];
-
-    const SPOTLIGHT_IDS = [3, 16, 1, 8, 10]; // AoT, Frieren, FMA:B, Steins;Gate, Bebop
-    const TRENDING_IDS = [16, 3, 1, 2, 12, 6];
-
-    // State
-    let selectedGenre = "All (22)";
-    let searchQuery = "";
-    let spotlightIdx = 0;
-    let activeModalId = null;
-    let posterCache = loadJSON(POSTER_CACHE_KEY, {});
-    let watchlist = loadJSON(WATCHLIST_KEY, []);
-
-    function loadJSON(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    function saveJSON(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch {
-        // Ignore storage quota errors
-      }
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    // Build styled poster markup (Fallback CSS backdrop + real <img> overlay)
-    function getPosterHTML(anime) {
-      const cachedUrl = posterCache[anime.mal_id] || "";
-      const imgTag = cachedUrl
-        ? `<img src="${escapeHtml(cachedUrl)}" alt="${escapeHtml(anime.title)}" class="poster-img loaded" data-mal-id="${anime.mal_id}" onerror="this.classList.remove('loaded'); this.style.display='none';" />`
-        : `<img alt="${escapeHtml(anime.title)}" class="poster-img" data-mal-id="${anime.mal_id}" onerror="this.classList.remove('loaded'); this.style.display='none';" />`;
-
-      return `
-        <div class="poster-backdrop" style="background: ${anime.grad};">
-          <div class="backdrop-top">
-            <span class="backdrop-num">#${String(anime.id).padStart(2, "0")}</span>
-            <span class="backdrop-year">${escapeHtml(anime.year)}</span>
-          </div>
-          <div>
-            <div class="backdrop-title">${escapeHtml(anime.title)}</div>
-            <div class="backdrop-genre">${escapeHtml(anime.genre)}</div>
-          </div>
-        </div>
-        ${imgTag}
-      `;
-    }
-
-    // Render Hero Spotlight
-    function renderHero() {
-      const anime = ANIME_LIST.find(a => a.id === SPOTLIGHT_IDS[spotlightIdx]) || ANIME_LIST[0];
-      document.getElementById("heroBg").style.background = anime.grad;
-      document.getElementById("heroKicker").innerHTML = `&#9733; Spotlight #${spotlightIdx + 1} &bull; Masterlist Pick`;
-      document.getElementById("heroTitle").textContent = anime.title;
-      document.getElementById("heroSynopsis").textContent = anime.synopsis;
-
-      document.getElementById("heroMeta").innerHTML = `
-        <span class="meta-pill meta-rating">&#9733; ${anime.rating} / 5</span>
-        <span class="meta-pill">${escapeHtml(anime.genre)}</span>
-        <span class="meta-pill">${escapeHtml(anime.year)}</span>
-      `;
-
-      const heroImg = document.getElementById("heroImg");
-      const url = posterCache[anime.mal_id];
-      if (url) {
-        heroImg.src = url;
-        heroImg.classList.add("loaded");
-      } else {
-        heroImg.removeAttribute("src");
-        heroImg.classList.remove("loaded");
-      }
-
-      document.getElementById("heroWatchBtn").onclick = () => openModal(anime.id);
-
-      const inList = watchlist.includes(anime.id);
-      const wlBtn = document.getElementById("heroWlBtn");
-      wlBtn.innerHTML = inList ? "&#10003; In Watchlist" : "+ Watchlist";
-      wlBtn.onclick = () => toggleWatchlist(anime.id);
-
-      const dotsWrap = document.getElementById("heroDots");
-      dotsWrap.innerHTML = SPOTLIGHT_IDS.map((_, i) => `
-        <button class="hero-dot ${i === spotlightIdx ? "active" : ""}" aria-label="Spotlight ${i + 1}" onclick="setSpotlight(${i})"></button>
-      `).join("");
-    }
-
-    function setSpotlight(idx) {
-      spotlightIdx = idx;
-      renderHero();
-    }
-
-    // Render Trending Row
-    function renderTrending() {
-      const container = document.getElementById("trendingRow");
-      container.innerHTML = TRENDING_IDS.map((id, idx) => {
-        const anime = ANIME_LIST.find(a => a.id === id);
-        if (!anime) return "";
-        return `
-          <div class="trending-item anime-card" onclick="openModal(${anime.id})">
-            <span class="trending-rank">#${idx + 1}</span>
-            <div class="poster-box">
-              ${getPosterHTML(anime)}
-              <span class="poster-overlay-rating">&#9733; ${anime.rating}</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title">${escapeHtml(anime.title)}</div>
-              <div class="card-meta">
-                <span>${escapeHtml(anime.year)}</span>
-                <span class="card-tag">${escapeHtml(anime.genre.split(" / ")[0])}</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    // Render Genre Filter Pills
-    function renderGenrePills() {
-      const container = document.getElementById("genrePills");
-      container.innerHTML = GENRES.map(g => {
-        const active = selectedGenre === g;
-        return `
-          <button class="genre-pill ${active ? "active" : ""}" data-genre="${escapeHtml(g)}">
-            ${escapeHtml(g)}
-          </button>
-        `;
-      }).join("");
-
-      container.querySelectorAll(".genre-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          selectedGenre = btn.dataset.genre;
-          renderGenrePills();
-          renderGrid();
-        });
-      });
-    }
-
-    // Render Main 22-Anime Grid
-    function renderGrid() {
-      const container = document.getElementById("animeGrid");
-      const q = searchQuery.trim().toLowerCase();
-
-      const filtered = ANIME_LIST.filter(anime => {
-        const matchGenre = selectedGenre === "All (22)" || anime.genre === selectedGenre;
-        const matchQuery = !q ||
-          anime.title.toLowerCase().includes(q) ||
-          anime.genre.toLowerCase().includes(q) ||
-          anime.year.toLowerCase().includes(q) ||
-          anime.synopsis.toLowerCase().includes(q);
-        return matchGenre && matchQuery;
-      });
-
-      document.getElementById("gridCount").textContent = `(${filtered.length})`;
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <h3>No anime found matching your filter.</h3>
-            <p style="margin-top: 6px;">Try clearing your search or selecting "All (22)".</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filtered.map(anime => {
-        const saved = watchlist.includes(anime.id);
-        return `
-          <article class="anime-card" onclick="openModal(${anime.id})">
-            <div class="poster-box">
-              ${getPosterHTML(anime)}
-              <button
-                class="poster-wl-btn ${saved ? "saved" : ""}"
-                title="${saved ? "Remove from Watchlist" : "Add to Watchlist"}"
-                onclick="event.stopPropagation(); toggleWatchlist(${anime.id});"
-              >${saved ? "&#10003;" : "+"}</button>
-              <span class="poster-overlay-rating">&#9733; ${anime.rating}</span>
-            </div>
-            <div class="card-body">
-              <div class="card-title">${escapeHtml(anime.title)}</div>
-              <div class="card-meta">
-                <span>${escapeHtml(anime.year)}</span>
-                <span class="card-tag">${escapeHtml(anime.genre.split(" / ")[0])}</span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    // Apply fetched poster URL everywhere that mal_id appears on the page
-    function applyPosterUrlToDOM(malId, url) {
-      document.querySelectorAll(`img.poster-img[data-mal-id="${malId}"]`).forEach(img => {
-        img.style.display = "block";
-        img.src = url;
-        img.onload = () => img.classList.add("loaded");
-      });
-
-      // Update hero if it matches
-      const heroAnime = ANIME_LIST.find(a => a.id === SPOTLIGHT_IDS[spotlightIdx]);
-      if (heroAnime && heroAnime.mal_id === malId) {
-        const heroImg = document.getElementById("heroImg");
-        heroImg.src = url;
-        heroImg.onload = () => heroImg.classList.add("loaded");
-      }
-    }
-
-    // Staggered Jikan API Real Poster Fetcher (with localStorage cache & safe fallback)
-    let isFetchingPosters = false;
-    async function fetchRealPosters(forceRefresh = false) {
-      if (isFetchingPosters) return;
-      isFetchingPosters = true;
-
-      const dot = document.getElementById("statusDot");
-      const statusText = document.getElementById("statusText");
-
-      if (forceRefresh) {
-        posterCache = {};
-        saveJSON(POSTER_CACHE_KEY, posterCache);
-        showToast("Refreshing real posters from Jikan API...");
-      }
-
-      const toFetch = ANIME_LIST.filter(a => !posterCache[a.mal_id]);
-      if (toFetch.length === 0) {
-        dot.className = "status-dot done";
-        statusText.textContent = "All 22 real posters loaded from cache";
-        isFetchingPosters = false;
-        return;
-      }
-
-      dot.className = "status-dot loading";
-      let loadedCount = ANIME_LIST.length - toFetch.length;
-      statusText.textContent = `Fetching real posters (${loadedCount}/22)...`;
-
-      // Batch size 2 with short delay to avoid 429 rate limits on Jikan API
-      for (let i = 0; i < toFetch.length; i += 2) {
-        const batch = toFetch.slice(i, i + 2);
-        await Promise.all(batch.map(async (anime) => {
-          try {
-            const res = await fetch(`https://api.jikan.moe/v4/anime/${anime.mal_id}`);
-            if (!res.ok) return;
-            const json = await res.json();
-            const imgUrl =
-              json?.data?.images?.jpg?.large_image_url ||
-              json?.data?.images?.webp?.large_image_url ||
-              json?.data?.images?.jpg?.image_url;
-            if (imgUrl) {
-              posterCache[anime.mal_id] = imgUrl;
-              saveJSON(POSTER_CACHE_KEY, posterCache);
-              applyPosterUrlToDOM(anime.mal_id, imgUrl);
-              loadedCount++;
-            }
-          } catch {
-            // Silently keep styled CSS backdrop on error
-          }
-        }));
-        statusText.textContent = `Loading real posters (${loadedCount}/22)...`;
-        await new Promise(r => setTimeout(r, 750));
-      }
-
-      dot.className = "status-dot done";
-      statusText.textContent =
-        loadedCount > 0
-          ? `${loadedCount}/22 real posters loaded (others use styled fallback)`
-          : "Offline / API blocked — showing styled poster cards";
-      isFetchingPosters = false;
-    }
-
-    // Detail Modal
-    function openModal(id) {
-      const anime = ANIME_LIST.find(a => a.id === id);
-      if (!anime) return;
-      activeModalId = id;
-
-      document.getElementById("modalPosterWrap").innerHTML = getPosterHTML(anime);
-      document.getElementById("modalTitle").textContent = anime.title;
-      document.getElementById("modalMeta").innerHTML = `
-        <span class="meta-pill meta-rating">&#9733; ${anime.rating} / 5</span>
-        <span class="meta-pill">${escapeHtml(anime.genre)}</span>
-        <span class="meta-pill">${escapeHtml(anime.year)}</span>
-        <span class="meta-pill">MAL #${anime.mal_id}</span>
-      `;
-      document.getElementById("modalSubNote").innerHTML = `<strong>Audio Tip:</strong> ${escapeHtml(anime.subDub)}`;
-      document.getElementById("modalSynopsis").textContent = anime.synopsis;
-
-      const q = encodeURIComponent(anime.title);
-      document.getElementById("modalLegalLinks").innerHTML = `
-        <a class="legal-btn crunchyroll" target="_blank" rel="noopener noreferrer" href="https://www.crunchyroll.com/search?q=${q}">Crunchyroll</a>
-        <a class="legal-btn netflix" target="_blank" rel="noopener noreferrer" href="https://www.netflix.com/search?q=${q}">Netflix</a>
-        <a class="legal-btn muse" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@MuseAsia/search?query=${q}">Muse Asia (Free)</a>
-        <a class="legal-btn anione" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@AniOneAsia/search?query=${q}">Ani-One Asia (Free)</a>
-        <a class="legal-btn trailer" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/results?search_query=${q}+official+trailer">Official Trailer</a>
-      `;
-
-      updateModalWlBtn();
-      document.getElementById("detailModal").classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      document.getElementById("detailModal").classList.remove("open");
-      document.body.style.overflow = "";
-      activeModalId = null;
-    }
-
-    function updateModalWlBtn() {
-      if (!activeModalId) return;
-      const btn = document.getElementById("modalWlBtn");
-      const saved = watchlist.includes(activeModalId);
-      btn.innerHTML = saved ? "&#10003; Remove from Watchlist" : "+ Add to Watchlist";
-      btn.onclick = () => toggleWatchlist(activeModalId);
-    }
-
-    // Watchlist Logic
-    function toggleWatchlist(id) {
-      const idx = watchlist.indexOf(id);
-      if (idx === -1) {
-        watchlist.push(id);
-        showToast("Added to Watchlist!");
-      } else {
-        watchlist.splice(idx, 1);
-        showToast("Removed from Watchlist");
-      }
-      saveJSON(WATCHLIST_KEY, watchlist);
-      updateWatchlistUI();
-      renderGrid();
-      renderHero();
-      updateModalWlBtn();
-    }
-
-    function updateWatchlistUI() {
-      document.getElementById("watchlistBadge").textContent = watchlist.length;
-      document.getElementById("drawerCount").textContent = watchlist.length;
-      const body = document.getElementById("drawerBody");
-
-      if (watchlist.length === 0) {
-        body.innerHTML = `
-          <div class="empty-state" style="padding: 36px 16px;">
-            <p>Your watchlist is empty.</p>
-            <p style="font-size: 0.82rem; margin-top: 6px;">Tap <strong>+</strong> on any anime to save it here!</p>
-          </div>
-        `;
-        return;
-      }
-
-      body.innerHTML = watchlist.map(id => {
-        const anime = ANIME_LIST.find(a => a.id === id);
-        if (!anime) return "";
-        const cached = posterCache[anime.mal_id];
-        return `
-          <div class="wl-item">
-            <div class="wl-thumb" style="background: ${anime.grad};">
-              ${cached ? `<img src="${escapeHtml(cached)}" alt="${escapeHtml(anime.title)}" onerror="this.style.display='none';" />` : ""}
-            </div>
-            <div class="wl-info" onclick="closeDrawer(); openModal(${anime.id});" style="cursor:pointer;">
-              <h4>${escapeHtml(anime.title)}</h4>
-              <span>${escapeHtml(anime.year)} &bull; &#9733; ${anime.rating}</span>
-            </div>
-            <button class="wl-remove" onclick="toggleWatchlist(${anime.id})" title="Remove">&times;</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openDrawer() {
-      updateWatchlistUI();
-      document.getElementById("drawerBackdrop").classList.add("open");
-      document.getElementById("watchlistDrawer").classList.add("open");
-    }
-
-    function closeDrawer() {
-      document.getElementById("drawerBackdrop").classList.remove("open");
-      document.getElementById("watchlistDrawer").classList.remove("open");
-    }
-
-    // Event Wiring
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      document.getElementById("clearSearchBtn").classList.toggle("visible", searchQuery.length > 0);
-      renderGrid();
-    });
-
-    document.getElementById("clearSearchBtn").addEventListener("click", () => {
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
-      document.getElementById("clearSearchBtn").classList.remove("visible");
-      renderGrid();
-    });
-
-    document.getElementById("reloadPostersBtn").addEventListener("click", () => fetchRealPosters(true));
-    document.getElementById("openWatchlistBtn").addEventListener("click", openDrawer);
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    document.getElementById("detailModal").addEventListener("click", (e) => {
-      if (e.target.id === "detailModal") closeModal();
-    });
-
-    // Keyboard Escape to close modal / drawer
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeModal();
-        closeDrawer();
-      }
-    });
-
-    // Auto-rotate Hero Spotlight every 7 seconds
-    setInterval(() => {
-      spotlightIdx = (spotlightIdx + 1) % SPOTLIGHT_IDS.length;
-      renderHero();
-    }, 7000);
-
-    // Boot IMMEDIATELY on load
-    renderHero();
-    renderTrending();
-    renderGenrePills();
-    renderGrid();
-    updateWatchlistUI();
-    fetchRealPosters(false);
-  </script>
-</body>
-</html>
+  <!-- ANIME DETAIL MODAL -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-bgCard border border-white/10 shadow-2xl">
+      <div class="sticky top-0 z-10 px-4 py-3 bg-bgCard/95 backdrop-blur border-b border-white/10 flex items-center justify-between gap-2">
+        <h3 id="modal-title" class="text-sm font-extrabold text-white truncate">Anime Details</h3>
+        <button id="modal-close-btn" class="p
