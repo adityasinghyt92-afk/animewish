@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://animewish.vercel.app/sitemap.xml
